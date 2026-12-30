@@ -26,7 +26,11 @@ class_name StarSystemGenerator
 
 @export var print_generation: bool = true
 @export var print_minerals: bool = true
+#Need to have a dedicated path for saving console details printing
 
+
+var systemDetails = {}
+const SAVE_DIR = "res://saves/"
 
 var rng := RandomNumberGenerator.new()
 
@@ -84,6 +88,13 @@ func generate_system(system_seed: int = -1) -> StarSystem:
 	print("########################################")
 	print("# STAR SYSTEM GENERATION COMPLETE, Saving")
 	print("########################################")
+	
+	var saveData := {
+		"Seed": system_seed,
+		"System": current_system.to_dict()
+	}
+	
+	save_system(saveData)
 
 	return current_system
 
@@ -601,9 +612,23 @@ func generate_comets() -> void:
 			comet
 		)
 
-func saveStar() -> void:
-	var path = "res://data/TestingData/"
+func save_system(data: Dictionary) -> void:
+	var err := DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(SAVE_DIR)
+	)
 	
-	var data: Dictionary = {
-		
-	}
+	if err != OK:
+		push_error("Could not create save folder. Error: %d" % err)
+		return
+	
+	var path := "%s/system_%s.json" % [SAVE_DIR, data["Seed"]]
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	
+	if file == null:
+		push_error("Could not open save file: %s" % FileAccess.get_open_error())
+		return
+	
+	file.store_string(JSON.stringify(data, "\t"))
+	file.close()
+	
+	print("Saved at: ", FileAccess.file_exists(path))

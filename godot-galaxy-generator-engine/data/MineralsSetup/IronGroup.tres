@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ElementalGroup" format=3 uid="uid://cdqg5iq5hs47t"]
 
-[ext_resource type="Script" uid="uid://cmwlokyr34oo6" path="res://code/ElementalGroup.gd" id="1_cxi0l"]
+[ext_resource type="Script" uid="uid://cmwlokyr34oo6" path="res://code/Minerals/ElementalGroup.gd" id="1_cxi0l"]
 
 [resource]
 script = ExtResource("1_cxi0l")

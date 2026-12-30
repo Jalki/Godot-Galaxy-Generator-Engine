@@ -47,3 +47,20 @@ func print_details() -> void:
 	print("========================================")
 	print("END STAR SYSTEM")
 	print("========================================")
+
+func to_dict() -> Dictionary:
+	return {
+		"seed": seed,
+		"system_name": system_name,
+		"stars": _bodies_to_array(stars),
+		"planets": _bodies_to_array(planets),
+		"asteroids": _bodies_to_array(asteroids),
+		"comets": _bodies_to_array(comets)
+	}
+
+
+func _bodies_to_array(bodies: Array) -> Array:
+	var result: Array = []
+	for body in bodies:
+		result.append(body.to_dict())
+	return result
