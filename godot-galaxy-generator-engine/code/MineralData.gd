@@ -5,7 +5,7 @@ class_name MineralData
 
 @export var max : int
 @export var min : int
-@export var rarity : float
+
 
 @export var Minerals: Array[ElementalGroup] = []
 

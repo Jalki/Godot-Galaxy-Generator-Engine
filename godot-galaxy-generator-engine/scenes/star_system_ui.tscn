@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caiby4eoaj1u3"]
 
-[node name="StarSystemUI" type="Control"]
+[node name="StarSystemUI" type="Control" unique_id=1301745296]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

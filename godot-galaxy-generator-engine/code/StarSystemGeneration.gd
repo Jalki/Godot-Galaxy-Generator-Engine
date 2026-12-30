@@ -82,7 +82,7 @@ func generate_system(system_seed: int = -1) -> StarSystem:
 
 	print("")
 	print("########################################")
-	print("# STAR SYSTEM GENERATION COMPLETE")
+	print("# STAR SYSTEM GENERATION COMPLETE, Saving")
 	print("########################################")
 
 	return current_system
@@ -390,61 +390,33 @@ func determine_habitability(
 # MINERALS
 # ============================================================
 
-func apply_planet_mineral_modifiers(
-	planet: Planet
-) -> void:
-
-	if planet.minerals == null:
-		push_error(
-			"Planet has no MineralData."
-		)
+func apply_planet_mineral_modifiers(planet: Planet) -> void:
+	if planet.minerals == null or planet.minerals.Minerals.is_empty():
+		push_error("Planet has no mineral data.")
 		return
-
-	if planet.minerals.Minerals.is_empty():
-		push_error(
-			"Planet MineralData contains no elemental groups."
-		)
-		return
-
+	
+	planet.minerals.max = randi_range(500000, 0)
+	planet.minerals.min = randi_range(1000, 0)
+	
 	for group in planet.minerals.Minerals:
-
 		if group == null:
-			push_error(
-				"Planet contains a null elemental group."
-			)
 			continue
-
-		# Base generation
-		group.Amt = rng.randi_range(
-			planet.minerals.min,
-			max(
-				planet.minerals.min,
-				planet.minerals.max
-			)
-		)
-
-		# Example volcanic modifier.
-		# Replace GroupID == 8 with however your
-		# actual IronGroup is identified.
-		if group.GroupID == 8:
-			group.Amt = int(
-				group.Amt *
-				lerp(
-					1.0,
-					3.0,
-					planet.volcanic_activity
-				)
-			)
+		
+		# Roll an amount in [min, max], then bias by rarity.
+		# Rarity of 1.0 = common → favors high end
+		# Rarity of 0.0 = rare   → favors low end
+		var raw := rng.randf()
+		var biased := pow(raw, 1.0 / max(group.BaseRarity, 0.01))
+		
+		#Afterwards Abudance is multiplied with the bias to get final results!
+		group.Amt = group.Abudance * int(lerp(
+			float(planet.minerals.min),
+			float(planet.minerals.max),
+			biased
+		)) 
 
 		if print_minerals:
-			print(
-				"    Mineral: %s | Amount: %d | Rarity: %.3f"
-				% [
-					group.GroupName,
-					group.Amt,
-					group.BaseRarity
-				]
-			)
+			print("Mineral: %s | Amount: %d | Rarity: %.3f | Abudance: %.3f"% [group.GroupName, group.Amt, group.BaseRarity, group.Abudance])
 
 
 # ============================================================
@@ -628,3 +600,10 @@ func generate_comets() -> void:
 		current_system.comets.append(
 			comet
 		)
+
+func saveStar() -> void:
+	var path = "res://data/TestingData/"
+	
+	var data: Dictionary = {
+		
+	}

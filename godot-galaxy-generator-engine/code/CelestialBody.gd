@@ -48,3 +48,10 @@ func print_details(indent: int = 0) -> void:
 			moon.print_details(indent + 4)
 
 	print(prefix + "--------------------------------")
+	
+	var bodyDetails = {
+		"Name: ": body_name,
+		"ID: ": body_id,
+		"Type: ": data.get_class(),
+		"Size: ": size,
+		"Age: ": age}
