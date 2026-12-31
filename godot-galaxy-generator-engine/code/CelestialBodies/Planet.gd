@@ -31,6 +31,6 @@ func generate_geology() -> void:
 	# Planet-specific generation
 	pass
 
-
+#Generates minerals
 func generate_minerals() -> void:
 	minerals.generate_mineral_groups()

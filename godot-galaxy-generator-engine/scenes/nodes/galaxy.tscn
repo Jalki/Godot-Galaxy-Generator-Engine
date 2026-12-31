@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cislqmwjp1if6"]
+
+[node name="Galaxy" type="Node3D" unique_id=1792114160]
+
+[node name="GalaxyGrid" type="GridMap" parent="." unique_id=1068251612]

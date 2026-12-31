@@ -94,7 +94,10 @@ func generate_system(system_seed: int = -1) -> StarSystem:
 		"System": current_system.to_dict()
 	}
 	
-	save_system(saveData)
+	#If something is wrong with Galaxy generation, uncomment the line below to test on a solar stage!
+	#save_system(saveData)
+	#If not just leave this file as normal
+	to_dict()
 
 	return current_system
 
@@ -632,3 +635,7 @@ func save_system(data: Dictionary) -> void:
 	file.close()
 	
 	print("Saved at: ", FileAccess.file_exists(path))
+
+
+func to_dict() -> Dictionary:
+	return systemDetails

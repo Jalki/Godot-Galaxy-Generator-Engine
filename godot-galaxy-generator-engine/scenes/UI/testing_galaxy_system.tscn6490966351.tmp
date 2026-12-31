@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://5y667wgjr2xx"]
+
+[ext_resource type="Script" uid="uid://ddxqsfclf36r6" path="res://code/testing_/testing_galaxy_system.gd" id="1_46yof"]
+
+[node name="testing_galaxy_system" type="Node" unique_id=270589206]
+script = ExtResource("1_46yof")
+GalaxySize = 5
+
+[node name="GUI" type="Control" parent="." unique_id=105050812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GUI" unique_id=1158013347]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Panel" unique_id=1637200263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="GUI/Panel/VBoxContainer" unique_id=1447211076]
+layout_mode = 2
+text = "Generator"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="GUI/Panel/VBoxContainer" unique_id=871301819]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=1676151353]
+layout_mode = 2
+text = "Galaxy Seed"
+
+[node name="LineEdit" type="LineEdit" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=1211644449]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=749529755]
+layout_mode = 2
+text = "Galaxies Amount"
+
+[node name="LineEdit2" type="LineEdit" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=1225094531]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=2025578300]
+layout_mode = 2
+text = "Galaxy Shape"
+
+[node name="LineEdit3" type="OptionButton" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=1606598403]
+layout_mode = 2
+alignment = 1
+
+[node name="Label4" type="Label" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=2040670661]
+layout_mode = 2
+text = "Allowed Celestial Bodies"
+
+[node name="ChkBodiesHbox" type="HBoxContainer" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=365803991]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=1124568537]
+layout_mode = 2
+text = "Planets"
+
+[node name="CheckButton2" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=421020865]
+layout_mode = 2
+text = "Moons"
+
+[node name="CheckButton3" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=653147790]
+layout_mode = 2
+text = "Dwarf Planets"
+
+[node name="CheckButton4" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=154342266]
+layout_mode = 2
+text = "Black Holes"
+
+[node name="CheckButton5" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=1990547433]
+layout_mode = 2
+text = "Comets"
+
+[node name="CheckButton6" type="CheckButton" parent="GUI/Panel/VBoxContainer/GridContainer/ChkBodiesHbox" unique_id=752234297]
+layout_mode = 2
+text = "Asteroids"
+
+[node name="Label5" type="Label" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=393578217]
+layout_mode = 2
+text = "Save File Location"
+
+[node name="LineEdit4" type="LineEdit" parent="GUI/Panel/VBoxContainer/GridContainer" unique_id=1657021514]
+layout_mode = 2
+placeholder_text = "res://data/TestingData/galaxysaves/"

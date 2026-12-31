@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://5y667wgjr2xx"]
 
-[ext_resource type="Script" uid="uid://ddxqsfclf36r6" path="res://scenes/testing_galaxy_system.gd" id="1_0b0aa"]
+[ext_resource type="Script" uid="uid://ddxqsfclf36r6" path="res://code/testing_/testing_galaxy_system.gd" id="1_46yof"]
 
 [node name="testing_galaxy_system" type="Node" unique_id=270589206]
-script = ExtResource("1_0b0aa")
+script = ExtResource("1_46yof")
 GalaxySize = 5
 
 [node name="GUI" type="Control" parent="." unique_id=105050812]
